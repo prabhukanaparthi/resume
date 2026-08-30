@@ -917,18 +917,42 @@
                 </h4>
               </div>
 
-              <div class="google-form-container" data-aos="fade-up" data-aos-delay="200">
-                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfAVnA2hiIunv2nBJ3WbeHS5NAOe4IFS8MyErnItt1Hrfd6qw/viewform?embedded=true" width="100" height="320" frameborder="0" marginheight="0" marginwidth="0" style="border:0; width:100%; min-height: 320px; border-radius: 6px;">Loading…</iframe>
-              </div>
+              <form id="inquiryForm" class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Name</label>
+                  <input type="text" name="name" class="form-control" placeholder="Your name" required>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Email</label>
+                  <input type="email" name="email" class="form-control" placeholder="Your email" required>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Phone</label>
+                  <input type="tel" name="phone" class="form-control" placeholder="Your phone number" required>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Subject</label>
+                  <input type="text" name="subject" class="form-control" placeholder="Inquiry subject" required>
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label fw-semibold">Message</label>
+                  <textarea name="message" class="form-control" rows="4" placeholder="Tell me about your project or requirement" required></textarea>
+                </div>
+
+                <div class="col-12 text-end">
+                  <button type="submit" class="btn btn-primary rounded-pill px-4">Send Inquiry</button>
+                </div>
+              </form>
             </div>
           </div><!-- End Contact Form -->
 
         </div>
-
       </div>
-
     </section><!-- /Contact Section -->
-
   </main>
 
   <footer id="footer" class="footer position-relative light-background">
@@ -960,6 +984,42 @@
   <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
   <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
   <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <script>
+    const inquiryForm = document.getElementById('inquiryForm');
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbzFJc7ZAIvPHC4poqMH53AqNKHdijrwMURRfTGr6VfGXSbHqjptfWhEeyezK-LGk1z4/exec';
+
+    inquiryForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const submitButton = inquiryForm.querySelector('button[type="submit"]');
+      const originalText = submitButton.textContent;
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending...';
+
+      const formData = new FormData(inquiryForm);
+
+      fetch(scriptURL, {
+        method: 'POST',
+        body: formData
+      })
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error('Network response was not ok');
+          }
+          inquiryForm.reset();
+          alert('Your inquiry has been submitted successfully.');
+        })
+        .catch(function (error) {
+          alert('There was a problem sending your inquiry. Please try again.');
+          console.error('Form submission error:', error);
+        })
+        .finally(function () {
+          submitButton.disabled = false;
+          submitButton.textContent = originalText;
+        });
+    });
+  </script>
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
