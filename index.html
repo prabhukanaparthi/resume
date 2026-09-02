@@ -948,6 +948,19 @@
                 </div>
               </form>
             </div>
+
+            <div class="card border-0 shadow-sm rounded-4 p-3 p-lg-4 mt-3" data-aos="fade-up" data-aos-delay="300">
+              <div class="mb-3">
+                <h4 class="fw-bold d-flex align-items-center gap-2 mb-1">
+                  <i class="bi bi-file-earmark-spreadsheet text-primary"></i>
+                  <span>View Submissions</span>
+                </h4>
+              </div>
+              <p class="text-muted mb-2">Track all inquiries in real-time</p>
+              <div style="height: 400px; overflow: auto; border-radius: 8px;">
+                <iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vTPWGtBM6k3xJdBYqGyR7Nr-3fMjDtwEeQkENZnbiIbytReym4D8GbTewVOnpOl3mzaGH2b-6gUJ-kY/pubhtml?gid=0&amp;single=true&amp;widget=true&amp;headers=false" style="width: 100%; height: 100%; border: none;"></iframe>
+              </div>
+            </div>
           </div><!-- End Contact Form -->
 
         </div>
@@ -987,7 +1000,7 @@
 
   <script>
     const inquiryForm = document.getElementById('inquiryForm');
-    const scriptURL = 'https://script.google.com/macros/s/AKfycbzFJc7ZAIvPHC4poqMH53AqNKHdijrwMURRfTGr6VfGXSbHqjptfWhEeyezK-LGk1z4/exec';
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbyWGPNJ4RJCzZ_PGiS2Pq27Azp84bP_karSlW2wm53CeLlhPMHDH-L0MflPZ4qWC24I/exec';
 
     inquiryForm.addEventListener('submit', function (e) {
       e.preventDefault();
